@@ -1,5 +1,6 @@
-from bf_core.config import PipelineSettings, PostgresSettings
 from sqlalchemy.engine import make_url
+
+from bf_core.config import PipelineSettings, PostgresSettings
 
 
 def make_pg(**overrides):
@@ -13,7 +14,10 @@ def make_pg(**overrides):
     return PostgresSettings(_env_file=None, **values)
 
 
-def test_url_has_all_parts():
+def test_url_has_all_parts(monkeypatch):
+    monkeypatch.delenv("POSTGRES_HOST", raising=False)
+    monkeypatch.delenv("POSTGRES_PORT", raising=False)
+
     settings = make_pg()
     url = settings.url
 

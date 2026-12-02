@@ -1,5 +1,6 @@
-from bf_core.db import get_sessionmaker
 from sqlalchemy import text
+
+from bf_core.db import get_sessionmaker
 
 
 def test_sessionmaker_can_query_postgres():
