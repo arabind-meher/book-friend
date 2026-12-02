@@ -8,11 +8,12 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
+    "redis>=8.2.0",
+    "sqlalchemy>=2.1.9",
 ]
-
-[project.scripts]
-bf-core = "bf_core:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
