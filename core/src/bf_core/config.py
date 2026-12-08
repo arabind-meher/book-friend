@@ -1,6 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import ClassVar
+from typing import ClassVar, Literal
 
 from pydantic import Field, HttpUrl, RedisDsn, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -58,6 +58,13 @@ class PipelineSettings(_Base):
         return v.resolve()
 
 
+class LoggingSettings(_Base):
+    model_config = SettingsConfigDict(env_prefix="LOG_")
+
+    level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    json_format: bool = False
+
+
 @lru_cache
 def get_postgres_settings() -> PostgresSettings:
     return PostgresSettings()
@@ -76,3 +83,8 @@ def get_hardcover_settings() -> HardcoverSettings:
 @lru_cache
 def get_pipeline_settings() -> PipelineSettings:
     return PipelineSettings()
+
+
+@lru_cache
+def get_logging_settings() -> LoggingSettings:
+    return LoggingSettings()
